@@ -1,0 +1,36 @@
+
+
+
+<h3>Consulta por ID</h3>
+<div>
+    <label>ID:</label>
+    <input type="text" [(ngModel)]="id">
+    <button (click)="consultar()">Consultar</button>
+</div>
+
+<div *ngIf="resultado">
+    <div *ngIf="resultado.status === 'Ok'; else erro" style="background-color: green;">
+        <p>{{ resultado.mensagem }}</p>
+        <button (click)="excluir()">Exclusão</button>
+    </div>
+    <ng-template #erro>
+        <div style="background-color: red;">
+            <p>{{ resultado.mensagem }}</p>
+        </div>
+    </ng-template>
+</div>
+
+<h3>Inserir novo cadastro</h3>
+<div>
+    <label>ID:</label>
+    <input type="text" [(ngModel)]="novoCadastro.id">
+    <label>Nome:</label>
+    <input type="text" [(ngModel)]="novoCadastro.nome">
+    <label>Departamento:</label>
+    <input type="text" [(ngModel)]="novoCadastro.departamento">
+    <label>Endereço:</label>
+    <input type="text" [(ngModel)]="novoCadastro.endereco">
+    <label>Email:</label>
+    <input type="text" [(ngModel)]="novoCadastro.email">
+    <button (click)="inserir()">Inserir</button>
+</div>

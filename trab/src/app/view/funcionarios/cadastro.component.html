@@ -1,0 +1,37 @@
+<h3>Cadastro álbum</h3>
+<table>
+    <tr>
+        <th>Nome</th>
+        <th>Propriedade1</th>
+        <th>Propriedade2</th>
+    </tr>
+    <tr>
+        <td>{{ funcionarios.nome }}</td>
+        <td>{{ funcionarios.subobjeto.propriedade1 }}</td>
+        <td>{{ funcionarios.subobjeto.propriedade2 }}</td>
+    </tr>
+    <tr *ngFor="let linha of listaFuncionarios">
+        <td>{{ linha.nome }}</td>
+        <td>{{ linha.subobjeto.propriedade1 }}</td>
+        <td>{{ linha.subobjeto.propriedade2 }}</td>
+    </tr>
+</table>
+
+<table>
+    <tr>
+        <th>FuncionarioId</th>
+        <th>Email</th>
+        <th>Url</th>
+        <th>Foto</th>
+    </tr>
+    <tr *ngFor="let photo of lasPhotos">
+        <td>{{ photo.funcionarioId }}</td>
+        <td>{{ photo.email }}</td>
+        <td><a href="{{ photo.url }}" target="_blank">Foto</a></td>
+        <td><img src="{{ photo.fotoUrl }}"></td>
+    </tr>
+</table>
+
+<ul>
+    <li><a routerLink="/cadastro2">CADASTRO2</a></li>
+  </ul>

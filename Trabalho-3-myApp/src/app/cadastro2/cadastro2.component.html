@@ -1,0 +1,60 @@
+<br>
+<h2>Consulta por ID</h2>
+<div>
+    <label>ID:</label>
+    <input type="text" [(ngModel)]="id" >
+    <button (click)="get()">Consultar</button>
+</div>
+
+<div *ngIf="resultGet">
+    <br>
+    <table>
+        <th>ID: {{ resultGet.id }}</th>
+        <th>Nome: {{ resultGet.nome }}</th>
+        <th>Departamento: {{ resultGet.departamento }}</th>
+        <th>Endereço: {{ resultGet.endereco }}</th>
+        <th>Email: {{ resultGet.email }}</th>
+    </table>
+    <br>
+
+    <button (click)="delete()">Exclusão</button>
+    <div *ngIf="result.status === 'Ok'; else erro" style="background-color: green;">
+        <h3>{{ result.mensagem }}</h3>
+    </div>
+    <ng-template #erro>
+        <div style="background-color: red;">
+            <h3>{{ result.mensagem }}</h3>
+        </div>
+    </ng-template>
+
+</div>
+
+<br>
+
+<h2>Inserir novo cadastro</h2>
+<div>
+    <label>ID:</label>
+    <input type="text" [(ngModel)]="novoCadastro.id">
+    <label>Nome:</label>
+    <input type="text" [(ngModel)]="novoCadastro.nome">
+    <label>Departamento:</label>
+    <input type="text" [(ngModel)]="novoCadastro.departamento">
+    <label>Endereço:</label>
+    <input type="text" [(ngModel)]="novoCadastro.endereco">
+    <label>Email:</label>
+    <input type="text" [(ngModel)]="novoCadastro.email">
+    <button (click)="put()">Inserir</button>
+</div>
+
+<br>
+
+<div *ngIf="result && !resultGet">
+    <div *ngIf="result.status === 'Ok'; else erro" style="background-color: green;">
+        <h3>{{ result.mensagem }}</h3>
+    </div>
+    <ng-template #erro>
+        <div style="background-color: red;">
+            <h3>{{ result.mensagem }}</h3>
+        </div>
+    </ng-template>
+</div>
